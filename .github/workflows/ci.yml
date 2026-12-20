@@ -1,0 +1,56 @@
+name: Sentinel CI
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    name: Continuous Integration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r v2/backend/requirements.txt
+
+      - name: Install backend test dependencies
+        run: |
+          python -m pip install pytest httpx
+
+      - name: Run backend tests
+        working-directory: v2/backend
+        run: python -m pytest tests/ -v
+
+      - name: Install frontend dependencies
+        working-directory: v2/frontend
+        run: npm ci
+
+      - name: Run frontend tests
+        working-directory: v2/frontend
+        run: npm test
+
+      - name: Build frontend
+        working-directory: v2/frontend
+        run: npm run build
