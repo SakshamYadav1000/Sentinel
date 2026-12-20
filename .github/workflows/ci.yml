@@ -130,7 +130,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Download model artifact
+      - name: Download model artifact
         run: |
           mkdir -p v2/models
           BASE_URL="https://github.com/SakshamYadav1000/Sentinel/releases/download/sentinel-model-v1"
