@@ -1,0 +1,103 @@
+.single-workspace .single-heading {
+  margin-bottom: 34px;
+}
+
+.single-workspace .single-section {
+  min-width: 0;
+  margin: 0 0 28px;
+  padding: 18px clamp(16px, 2.5vw, 28px) 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.single-section .single-section-title {
+  padding: 0 8px;
+  color: var(--text-primary);
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.single-section-description {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.single-primary-grid,
+.single-feature-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.single-primary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 580px;
+  gap: 18px;
+}
+
+.single-feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+}
+
+.single-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--text-secondary);
+  font: 500 12px 'IBM Plex Mono', monospace;
+}
+
+.single-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  color: var(--text-primary);
+  font: 400 14px 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.single-field input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.single-field input:disabled {
+  opacity: 0.65;
+}
+
+.single-footer {
+  margin-top: 6px;
+}
+
+.single-results {
+  padding-top: 4px;
+}
+
+.single-results .batch-heading {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .single-primary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .single-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .single-workspace .single-section {
+    padding: 12px 14px 18px;
+  }
+}
