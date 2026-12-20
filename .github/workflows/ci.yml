@@ -69,3 +69,46 @@ jobs:
       - name: Build frontend
         working-directory: v2/frontend
         run: npm run build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Sentinel Docker image
+        run: |
+          docker buildx build \
+            --load \
+            --tag sentinel:ci \
+            --file v2/Dockerfile \
+            v2
+
+      - name: Start Sentinel container
+        run: |
+          docker run -d \
+            --name sentinel-ci \
+            -p 8000:8000 \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=512m \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            sentinel:ci
+
+      - name: Verify backend health
+        run: |
+          curl --retry 15 \
+            --retry-delay 2 \
+            --retry-connrefused \
+            --fail \
+            http://127.0.0.1:8000/api/v1/health
+
+      - name: Verify frontend availability
+        run: |
+          curl --retry 15 \
+            --retry-delay 2 \
+            --retry-connrefused \
+            --fail \
+            --output /dev/null \
+            http://127.0.0.1:8000/app
+
+      - name: Clean up Docker container
+        if: always()
+        run: docker rm -f sentinel-ci || true
