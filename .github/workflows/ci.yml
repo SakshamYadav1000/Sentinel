@@ -109,6 +109,10 @@ jobs:
             --output /dev/null \
             http://127.0.0.1:8000/app
 
+      - name: Dump container logs
+        if: always()
+        run: docker logs sentinel-ci
+
       - name: Clean up Docker container
         if: always()
         run: docker rm -f sentinel-ci || true
