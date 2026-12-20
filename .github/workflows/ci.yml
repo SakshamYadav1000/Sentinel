@@ -113,7 +113,7 @@ jobs:
         if: always()
         run: |
           docker inspect sentinel-ci --format 'Status: {{.State.Status}} | Exit code: {{.State.ExitCode}} | Error: {{.State.Error}}'
-  docker logs sentinel-ci
+          docker logs sentinel-ci
 
       - name: Clean up Docker container
         if: always()
