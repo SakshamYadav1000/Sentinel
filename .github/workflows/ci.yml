@@ -111,7 +111,9 @@ jobs:
 
       - name: Dump container logs
         if: always()
-        run: docker logs sentinel-ci
+        run: |
+          docker inspect sentinel-ci --format 'Status: {{.State.Status}} | Exit code: {{.State.ExitCode}} | Error: {{.State.Error}}'
+  docker logs sentinel-ci
 
       - name: Clean up Docker container
         if: always()
