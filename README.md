@@ -1,223 +1,65 @@
-Sentinel — AI-Powered Credit Card Fraud Detection System
+# Sentinel
 
-Sentinel is an end-to-end machine learning project for detecting fraudulent credit card transactions. It combines a trained fraud-detection model with a Flask-based web application that allows users to upload transaction datasets (CSV files), analyze them, and download both complete results and fraud-only reports.
+Sentinel is a credit card fraud detection project that uses machine learning to identify potentially fraudulent transactions.
 
----
-##Live Demo:
-[Try Sentinel Live](https://sentinel-k1cy.onrender.com)
----
+The project contains two implementations, representing different stages of development.
 
-##Features
+## Versions
 
-- Machine-learning-based fraud detection
-- Handles highly imbalanced datasets using SMOTE / undersampling
-- Flask web application with authentication
-- CSV upload and batch prediction
-- Fraud probability scoring
-- Downloadable full-results CSV and fraud-only CSV
-- Cyberpunk-style dashboard UI for portfolio/demo use
+### V1 — Flask Application
 
----
+The original implementation, built using Flask, HTML, CSS and Scikit-learn.
 
-##Model Performance
+[View V1 Documentation](v1/README.md)
 
-Latest evaluation (Random Forest + tuning):
+### V2 — FastAPI + React
 
-Metric| Value
-ROC-AUC (Receiver Operating Characteristic – Area Under the Curve)| 0.9984
-PR-AUC (Precision-Recall – Area Under the Curve)| 0.9220
-Fraud Recall| 0.82
-Fraud Precision| 0.97
+A redesigned application with a FastAPI backend, React frontend and Docker-based deployment.
 
-Confusion matrix (threshold 0.5):
+[View V2 Documentation](v2/README.md)
 
-```text
-[[284304     11]
- [    89    403]]
-```
+## Machine Learning
 
----
+The project uses a trained Random Forest classifier for fraud detection.
 
-##Tech Stack
+Original model evaluation:
 
-- Python
-- Flask
-- Scikit-learn
-- Imbalanced-learn (SMOTE)
-- Pandas
-- NumPy
-- Matplotlib
-- Optuna (hyperparameter tuning)
-- Joblib
-- HTML / Jinja2 / CSS
+- ROC-AUC: 0.9984
+- PR-AUC: 0.9220
+- Precision: 0.97
+- Recall: 0.82
 
----
+V2 reuses the existing trained model without retraining or changing its ML architecture.
 
-## Project Structure
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend (V1) | Flask |
+| Backend (V2) | FastAPI |
+| Frontend (V1) | HTML, CSS, Jinja |
+| Frontend (V2) | React, TypeScript |
+| Machine Learning | Scikit-learn |
+| Data Processing | NumPy, Pandas |
+| Deployment | Docker |
+
+## Repository Structure
 
 ```text
-SentinelAI/
+Sentinel/
+├── v1/
+│   ├── src/
+│   ├── data/
+│   ├── notebooks/
+│   ├── reports/
+│   ├── requirements.txt
+│   └── README.md
 │
-├── data/
-│   └── .gitkeep
-├── models/
-│   └── .gitkeep
-├── reports/
-│   └── .gitkeep
-├── results/
-├── screenshots/
-├── src/
-│   ├── static/
-│   │   ├── style.css
-│   │   └── script.js
-│   ├── templates/
-│   │   ├── login.html
-│   │   └── dashboard.html
-│   ├── app.py
-│   ├── train.py
-│   ├── tune.py
-│   └── evaluate.py
-├── notebook/
-│   └── 01_quick_eda.ipynb
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
----
-
-##Setup
-
-1. ### Clone the Repository
-
-```bash
-git clone https://github.com/SakshamYadav1000/Sentinel.git
-cd Sentinel
-```
-
-2. Create a virtual environment
-
-Windows (PowerShell):
-
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-macOS/Linux:
-
-python -m venv venv
-source venv/bin/activate
-
-3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-##Running the Web App
-
-From the project root:
-
-```bash
-python src/app.py
-```
-
-Open:
-
-http://127.0.0.1:5000
-
-Default demo credentials (development only):
-
-Username: admin
-Password: password123
-
----
-
-##Training the Model
-
-Place the Kaggle "creditcard.csv" dataset in the "data/" directory, then run:
-
-python src/train.py --data_path data/creditcard.csv --model random_forest --imbalance smote
-
-This will save:
-
-- "models/fraud_detector.pkl"
-- evaluation reports under "reports/"
-
----
-
-##Hyperparameter Tuning
-
-Fast tuning (recommended first):
-
-python src/tune.py
-
-Extended tuning (slower):
-
-python src/tune_long.py
-
----
-
-##CSV Input Format
-
-The model expects exactly 30 feature columns corresponding to the training data (all feature columns except the target "Class").
-
-Expected features:
-
-Time, V1, V2, ..., V28, Amount
-
-Do not include the "Class" column when uploading CSVs for prediction.
-
----
-
-##Output Files
-
-After analysis, Sentinel generates:
-
-- "results/fraud_results.csv" — all transactions with predictions and fraud probabilities
-- "results/frauds.csv" — only transactions predicted as fraudulent ("prediction == 1")
-
-These files are gitignored and not committed to the repository.
-
----
-
-##Notes
-
-- The repository intentionally excludes the dataset and trained model artifacts.
-- Train the model locally before running the web app in a fresh clone.
-- The current authentication is a simple demo implementation; production deployments should use proper password hashing, environment-based secrets, and database-backed user management.
-
----
-
-##Screenshots
-
-### Login Page
-![Login Page](Screenshots/01_Login_page.png)
-
-### Dashboard
-![Dashboard](Screenshots/02_dashboard.png)
-
-### About
-![About](Screenshots/03_About.png)
-
-### Upload
-![Upload](Screenshots/04_Upload_section.png)
-
-### Results
-![Summary](Screenshots/05_Result_summary.png)
-![Table](Screenshots/06_fraud_detection_table.png)
-
-### Download
-![Download](Screenshots/07_Download_options.png)
-
----
-
-##License
-
-This project is intended for educational and portfolio purposes.
-
----
-
-Made With love ~ S.Y <3
+├── v2/
+│   ├── backend/
+│   ├── frontend/
+│   ├── models/
+│   ├── Dockerfile
+│   └── README.md
+│
+└── README.md

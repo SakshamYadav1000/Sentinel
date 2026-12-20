@@ -1,68 +1,54 @@
-# =========================
 # Python
-# =========================
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
 *.egg-info/
 
-# =========================
-# Virtual Environments
-# =========================
+# Virtual environments
 venv/
 .venv/
+.venv*/
+.venv311/
 
-# =========================
-# Environment Variables
-# =========================
+# Environment variables
 .env
 .env.*
 
-# =========================
 # Jupyter
-# =========================
 .ipynb_checkpoints/
 
-# =========================
-# Dataset
-# =========================
-data/*
-!data/.gitkeep
+# V1 datasets
+/v1/data/*
+!/v1/data/.gitkeep
+/v1/test_creditcard.csv
 
-# =========================
-# Reports
-# =========================
-reports/*
-!reports/.gitkeep
+# V1 reports
+/v1/reports/*
+!/v1/reports/.gitkeep
 
-# =========================
-# Generated Results
-# =========================
-results/*
+# V1 generated results
+/v1/results/
 
-# =========================
-# VS Code
-# =========================
+# V1 optional files
+/v1/src/test_api.py
+/v1/src/tune_long.py
+
+# V2 model artifacts
+/v2/models/*.pkl
+/v2/models/*.joblib
+
+# Frontend
+/v2/frontend/node_modules/
+/v2/frontend/dist/
+
+# Development tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .vscode/
 
-# =========================
-# OS Files
-# =========================
+# OS files
 .DS_Store
 Thumbs.db
-
-# =========================
-# Optional Files
-# =========================
-test_api.py
-tune_long.py
-# Python environments
-.venv311/
-
-# Local datasets
-/test_creditcard.csv
-
-# Machine learning model artifacts
-/models/*.pkl
-/models/*.joblib
+desktop.ini

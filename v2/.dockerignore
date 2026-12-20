@@ -1,0 +1,39 @@
+# Git
+.git
+
+# Python environments
+.venv
+.venv*/
+venv/
+
+# Python caches
+**/__pycache__
+**/*.pyc
+.pytest_cache
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+
+# Node.js
+**/node_modules
+frontend/dist
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Development data and generated files
+data/
+notebooks/
+reports/
+results/
+Screenshots/
+test_creditcard.csv
+desktop.ini
+
+# Model artifacts
+models/model.joblib
+
+# OS files
+.DS_Store
