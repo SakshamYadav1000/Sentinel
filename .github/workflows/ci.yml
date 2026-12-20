@@ -96,7 +96,7 @@ jobs:
         run: |
           curl --retry 15 \
             --retry-delay 2 \
-            --retry-connrefused \
+            --retry-all-errors \
             --fail \
             http://127.0.0.1:8000/api/v1/health
 
