@@ -57,3 +57,12 @@ Thumbs.db
 # =========================
 test_api.py
 tune_long.py
+# Python environments
+.venv311/
+
+# Local datasets
+/test_creditcard.csv
+
+# Machine learning model artifacts
+/models/*.pkl
+/models/*.joblib
